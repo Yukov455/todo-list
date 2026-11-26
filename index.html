@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Задачи</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="brand">
+        <p class="brand__mark">Задачи</p>
+        <p class="brand__tagline">Список на сегодня — и на потом</p>
+      </header>
+
+      <form class="composer" id="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">Новая задача</label>
+        <input
+          id="todo-input"
+          class="composer__input"
+          type="text"
+          name="text"
+          maxlength="200"
+          placeholder="Что нужно сделать?"
+          required
+        />
+        <button class="composer__submit" type="submit">Добавить</button>
+      </form>
+
+      <div class="toolbar">
+        <p class="toolbar__count" id="todo-count" aria-live="polite">0 активных</p>
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button type="button" class="filter is-active" data-filter="all">Все</button>
+          <button type="button" class="filter" data-filter="active">Активные</button>
+          <button type="button" class="filter" data-filter="done">Готовые</button>
+          <button type="button" class="filter" data-filter="deleted">Удалённые</button>
+        </div>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="Список задач"></ul>
+
+      <p class="empty" id="empty-state" hidden>Пока пусто — добавьте первую задачу</p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
